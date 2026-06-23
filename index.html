@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Study Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#top">
+          <span class="brand-mark">A</span>
+          AI Study Assistant
+        </a>
+        <div class="nav-links">
+          <a href="#learn">Learn</a>
+          <a href="#features">Features</a>
+          <a href="#roadmap">Roadmap</a>
+        </div>
+      </nav>
+
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">Simple learning support</p>
+          <h1>Understand any study topic faster.</h1>
+          <p>
+            Enter an academic topic and get a clear explanation, a quick quiz,
+            and a related fun fact in one focused study flow.
+          </p>
+          <div class="hero-metrics" aria-label="Study flow highlights">
+            <span><strong>3</strong> outputs</span>
+            <span><strong>4</strong> answer choices</span>
+            <span><strong>1</strong> focused topic</span>
+          </div>
+        </div>
+        <form class="study-panel" id="study-form" novalidate>
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Study generator</p>
+              <h2>Build a quick lesson</h2>
+            </div>
+            <div class="api-status" id="api-status" role="status">Checking AI connection...</div>
+          </div>
+          <label for="topic">Study topic</label>
+          <div class="input-row">
+            <input
+              id="topic"
+              name="topic"
+              type="text"
+              minlength="3"
+              maxlength="100"
+              placeholder="Photosynthesis, algebra, democracy..."
+              autocomplete="off"
+            >
+            <button id="generate-button" type="submit">Generate</button>
+          </div>
+          <div class="examples" aria-label="Example topics">
+            <button type="button" data-topic="Photosynthesis">Photosynthesis</button>
+            <button type="button" data-topic="Fractions">Fractions</button>
+            <button type="button" data-topic="Climate change">Climate change</button>
+          </div>
+          <p class="hint">Use 3 to 100 characters. Avoid personal information.</p>
+          <p class="error" id="error" role="alert" hidden></p>
+        </form>
+      </section>
+    </header>
+
+    <main>
+      <section class="results-section" id="learn" aria-live="polite">
+        <div class="section-heading">
+          <p class="eyebrow">Generated study material</p>
+          <h2>Your learning snapshot</h2>
+        </div>
+
+        <div class="learning-stage">
+          <div class="loading" id="loading" hidden>
+            <span></span>
+            Generating content...
+          </div>
+
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon" aria-hidden="true">?</div>
+            <div>
+              <h3>Start with a topic</h3>
+              <p>Your explanation, quiz question, answer options, and fun fact will appear here.</p>
+            </div>
+          </div>
+
+          <div class="results-grid" id="results" hidden>
+            <article class="result-card explanation">
+              <p class="card-label">Explanation</p>
+              <h3 id="result-topic">Topic</h3>
+              <p id="explanation"></p>
+            </article>
+
+            <article class="result-card quiz">
+              <p class="card-label">Quick quiz</p>
+              <h3 id="question"></h3>
+              <div class="options" id="options"></div>
+              <p class="answer" id="answer"></p>
+            </article>
+
+            <article class="result-card fact">
+              <p class="card-label">Fun fact</p>
+              <p id="fact"></p>
+              <button class="secondary-action" id="reset" type="button">Try another topic</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-band" id="features">
+        <div class="section-heading">
+          <p class="eyebrow">From the project documents</p>
+          <h2>MVP features</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <span class="feature-index">01</span>
+            <h3>Topic input</h3>
+            <p>Students can enter any academic subject or concept.</p>
+          </article>
+          <article>
+            <span class="feature-index">02</span>
+            <h3>Simple explanation</h3>
+            <p>Generated content is concise, educational, and easy to understand.</p>
+          </article>
+          <article>
+            <span class="feature-index">03</span>
+            <h3>Self-assessment</h3>
+            <p>A multiple-choice question helps students check understanding.</p>
+          </article>
+          <article>
+            <span class="feature-index">04</span>
+            <h3>Friendly feedback</h3>
+            <p>Validation, loading states, and retry-friendly errors are built in.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="roadmap" id="roadmap">
+        <div class="roadmap-copy">
+          <p class="eyebrow">Future enhancements</p>
+          <h2>Next versions can add deeper study tools.</h2>
+        </div>
+        <ul>
+          <li><span>Plan</span> Multiple quiz questions</li>
+          <li><span>Adjust</span> Difficulty selection</li>
+          <li><span>Save</span> Topic history and bookmarks</li>
+          <li><span>Theme</span> Dark mode</li>
+          <li><span>Track</span> Progress tracking</li>
+          <li><span>Coach</span> AI tutoring chat</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built from README.md, PRD.md, and TDD.md.</p>
+      <p>For production AI generation, route requests through a backend or serverless function.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
